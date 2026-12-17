@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Universal Android boot image and profile compatibility analyzer">
+  <title>Universal Preload Builder — Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="logo">UP</div><div><strong>Universal Preload Builder</strong><small>Boot image & profile analyzer</small></div></div>
+    <span class="tag">WEB EDITION · SAFE ANALYSIS</span>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">ANDROID TOOLKIT</p>
+      <h1>Analyze your boot image.</h1>
+      <p class="sub">Inspect basic image metadata, validate a device profile, and review compatibility inputs — directly in your browser.</p>
+    </section>
+    <section class="grid">
+      <article class="panel">
+        <div class="panel-head"><div><span class="step">01</span><h2>Boot image</h2></div><span class="muted">Required</span></div>
+        <label class="drop" id="bootDrop" for="bootFile">
+          <input id="bootFile" type="file" accept=".img,.bin,application/octet-stream">
+          <span class="upload-icon">↑</span><strong>Choose boot.img</strong><span>or drag and drop it here</span>
+          <small>File is analyzed locally in your browser; it is not uploaded.</small>
+        </label>
+        <div class="fileline" id="bootInfo">No boot image selected</div>
+        <div class="facts" id="bootFacts"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><span class="step">02</span><h2>Device profile</h2></div><span class="muted">Optional</span></div>
+        <label class="drop compact" id="profileDrop" for="profileFile">
+          <input id="profileFile" type="file" accept=".json,application/json">
+          <span class="upload-icon">{ }</span><strong>Choose profile.json</strong><span>Validate JSON structure</span>
+        </label>
+        <div class="fileline" id="profileInfo">No profile selected</div>
+        <pre class="json-preview" id="profilePreview">Profile preview will appear here.</pre>
+      </article>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><span class="step">03</span><h2>Analysis report</h2></div><button class="secondary" id="resetBtn">Reset</button></div>
+      <div class="status" id="status"><span class="dot"></span>Select a boot image to begin analysis.</div>
+      <div class="report" id="report">
+        <div class="empty">Your analysis results will appear here.</div>
+      </div>
+      <p class="notice"><strong>Important:</strong> This page performs metadata inspection and JSON validation only. It does not generate, compile, or execute exploit payloads, modify boot images, or grant root access. A successful file check does not prove device compatibility.</p>
+    </section>
+    <footer>Universal Preload Builder · Community project interface · Runs locally in your browser</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
