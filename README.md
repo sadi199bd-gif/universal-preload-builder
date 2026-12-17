@@ -1,22 +1,15 @@
-# Universal Preload Builder — Web Analyzer
+# Universal Preload Builder — Web Analyzer v3
 
-A static, browser-local Android boot image metadata and JSON profile analyzer.
+Static, browser-local Android boot image metadata analyzer.
 
-## Features
-- Select or drag-and-drop a boot image.
-- Inspect file size and Android `ANDROID!` boot magic.
-- Identify common legacy header page-size/version fields and recognize the modern v3/v4 family heuristically.
-- Look for the ARM64 Linux Image signature and Linux version banner in a bounded kernel prefix.
-- Validate a JSON profile and preview its top-level structure.
-- Files remain in the browser; this site does not upload them.
+## Added
+- Export `analysis-profile.json` from detected metadata.
+- Basic boot magic and header-family inspection.
+- Heuristic ARM64 Image signature and Linux version string checks.
+- Optional JSON validation.
 
-## Deploy to Netlify
-1. Upload the files in this folder to the root of your GitHub repository, replacing the previous `app.js` and `README.md`.
-2. Commit the changes to `main`.
-3. Netlify should automatically redeploy on the next push.
+## Deploy
+Replace the files in the root of your GitHub repository with the contents of this folder and commit to `main`. Netlify should redeploy automatically.
 
-## Limitations
-This is a read-only metadata analyzer, not a boot image unpacker or compiler. Header-family detection is heuristic. Architecture and kernel version may remain unknown if the kernel is compressed, wrapped, or outside the inspected prefix. Results are not proof of device compatibility. It does not generate or execute exploit payloads, modify images, or grant root access.
-
-## License
-This frontend is a separate interface starter. Review the upstream repository's AGPL-3.0 obligations before copying or integrating upstream code.
+## Important limitation
+`analysis-profile.json` is an informational report generated from metadata. It is **not** a device-specific build profile and is not guaranteed to match any third-party tool's schema. Detection can fail when kernel data is compressed, wrapped, or outside the inspected range. This tool does not create or run exploit payloads or modify boot images.
